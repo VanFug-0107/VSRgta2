@@ -77,7 +77,7 @@ class Camera
     EXPORT void UpdateFollowPedCamera_436540(Ped* pPed);
     EXPORT void HandlePanning_436710(bool forward_gas_on, bool foot_brake_on, bool left_on, bool right_on);
     EXPORT void ResetPanning_436830();
-    EXPORT void ApplyPanOffset_436860(Ped* pPed, Fix16& x_pos, Fix16& y_pos, Fix16 z_pos);
+    EXPORT void ApplyPanOffset_436860(Ped* pPed, const Fix16& x_pos, const Fix16& y_pos, Fix16 z_pos);
     EXPORT Camera();
     EXPORT ~Camera();
     EXPORT void SetTarget_4397D0(Fix16 x, Fix16 y, Fix16 z, Fix16 zoom);

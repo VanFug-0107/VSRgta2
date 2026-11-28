@@ -178,7 +178,7 @@ class CarPhysics
     EXPORT void ProcessGroundCollisionAndEmitImpactParticles_55BFE0();
     EXPORT bool TestCollision_55C150();
     EXPORT bool SweepTestMovementForCollision_55C3B0(Fix16* outHitStep, Fix16* outNoHitStep);
-    EXPORT void BinarySearchCollisionTime_55C560(Fix16& low, Fix16& high);
+    EXPORT void BinarySearchCollisionTime_55C560(const Fix16& low, const Fix16& high);
     EXPORT void HandleMapBoundaryCollisionY_55C5C0(Fix16_Point& point, Ang16 angle);
     EXPORT void HandleMapBoundaryCollisionX_55C820(Fix16_Point& point, Ang16 angle);
     EXPORT void DispatchCollision_55CA70(Fix16_Point& point, Ang16 angle);

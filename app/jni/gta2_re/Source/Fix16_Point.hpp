@@ -39,19 +39,19 @@ struct Fix16_Point_POD
     {
     }
 
-    Fix16_Point_POD(Fix16& new_x, Fix16& new_y)
+    Fix16_Point_POD(const Fix16& new_x, const Fix16& new_y)
     {
         x = new_x;
         y = new_y;
     }
 
-    void SetXY_432860(Fix16& new_x, Fix16& new_y)
+    void SetXY_432860(const Fix16& new_x, const Fix16& new_y)
     {
         this->x = new_x;
         this->y = new_y;
     }
 
-    inline void SetFromPolar_41E210(Fix16& radius, Ang16& angle)
+    inline void SetFromPolar_41E210(const Fix16& radius, const Ang16& angle)
     {
         x = Ang16::sine_40F500(angle) * radius;
         y = Ang16::cosine_40F520(angle) * radius;
@@ -84,7 +84,7 @@ struct Fix16_Point_POD
 class Fix16_Point
 {
   public:
-    void SetXY_432860(Fix16& new_x, Fix16& new_y)
+    void SetXY_432860(const Fix16& new_x, const Fix16& new_y)
     {
         this->x = new_x;
         this->y = new_y;
@@ -167,7 +167,7 @@ class Fix16_Point
         }
     }
 
-    inline void SetFromPolar_41E210(Fix16& radius, Ang16& angle)
+    inline void SetFromPolar_41E210(const Fix16& radius, const Ang16& angle)
     {
         x = Ang16::sine_40F500(angle) * radius;
         y = Ang16::cosine_40F520(angle) * radius;
@@ -243,18 +243,18 @@ class Fix16_Point
     // Out-of-line copy of RotateByAngle_40F6B0, emitted in CarPhysics.cpp
     EXPORT void RotateVelocity_562C20(const Ang16& angle);
 
-    EXPORT Fix16_Point Multiply_438FE0(Fix16& in) const;
-    EXPORT Fix16_Point Divide_442CB0(Fix16& in) const;
+    EXPORT Fix16_Point Multiply_438FE0(const Fix16& in) const;
+    EXPORT Fix16_Point Divide_442CB0(const Fix16& in) const;
 
     // Divide_442CB0 as a nothrow inline (see DivideInl_55F9E0; CarPhysics::HandleObjectCollision_5606C0,
     // Car::ApplyExplosionImpulse_443710)
-    inline Fix16_Point DivideInl_442CB0(Fix16& in) const throw()
+    inline Fix16_Point DivideInl_442CB0(const Fix16& in) const throw()
     {
         return Fix16_Point(x / in, y / in);
     }
 
     // Multiply_438FE0 as a nothrow inline (see DivideInl_55F9E0; Car::TryHitchTrailer_442810)
-    inline Fix16_Point MultiplyInl_438FE0(Fix16& in) const throw()
+    inline Fix16_Point MultiplyInl_438FE0(const Fix16& in) const throw()
     {
         return Fix16_Point(x * in, y * in);
     }
@@ -458,7 +458,7 @@ class Fix16_Point
         }
     }
 
-    Fix16_Point operator*(Fix16& in) const
+    Fix16_Point operator*(const Fix16& in) const
     {
         return Fix16_Point(x * in, y * in);
     }
@@ -471,7 +471,7 @@ class Fix16_Point
     EXPORT Fix16_Point MultBy_442C80(const s32& factor) const;
 
     // 10.0 0x442CB0
-    EXPORT Fix16_Point operator/(Fix16& in) const;
+    EXPORT Fix16_Point operator/(const Fix16& in) const;
 
     // GetLength_41E260 as inlined into NormalizeSafe_442AD0 (out of line helpers where the inline budget ran out)
     inline Fix16 GetLength_inline_442AD0()

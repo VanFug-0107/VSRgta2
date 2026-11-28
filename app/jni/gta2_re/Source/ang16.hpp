@@ -210,7 +210,7 @@ class Ang16
     // Ang16(const s16&, s32) below (9.6f 0x401C60). VC6 calls it instead of inlining in functions that
     // ran out of inline expansions. C++ can't declare the inline and the out-of-line copy of one
     // constructor, so the out-of-line one is reached through these overloads.
-    Ang16(Ang16& input, s32 not_used)
+    Ang16(const Ang16& input, s32 not_used)
     {
         AssignNormalized_409300(input.rValue, not_used);
     }
@@ -226,7 +226,7 @@ class Ang16
         AssignNormalized_409300(*reinterpret_cast<const s16*>(value), not_used);
     }
 
-    // The out-of-line copy of Ang16(Fix16& value, u8) (9.6f 0x401C40). A real constructor, not a
+    // The out-of-line copy of Ang16(const Fix16& value, u8) (9.6f 0x401C40). A real constructor, not a
     // method: when it is called out of line its 0 argument is pushed before the Fix16 argument is
     // evaluated (ParticleManager::EmitImpactParticles_53FE40). Also used by ScriptThread::SCRCMD_CRANE_5041C0.
     EXPORT Ang16(Fix16* value, s32 not_used);
@@ -242,10 +242,10 @@ class Ang16
     }
 
     // 9.6f 0x41FC20: the table value is the left operand (this) of the multiply
-    inline static void __stdcall PolarToCartesian_41FC20(Ang16& angle, Fix16& radius, Fix16& ret1, Fix16& ret2);
+    inline static void __stdcall PolarToCartesian_41FC20(const Ang16& angle, const Fix16& radius, const Fix16& ret1, const Fix16& ret2);
 
     // Non-inlined version of above function
-    EXPORT static void __stdcall PolarToCartesian_451730(Ang16& angle, Fix16& radius, Fix16& ret1, Fix16& ret2);
+    EXPORT static void __stdcall PolarToCartesian_451730(const Ang16& angle, const Fix16& radius, const Fix16& ret1, const Fix16& ret2);
 
     EXPORT static s32 __stdcall GetAngleFace_4F78F0(const Ang16& angle);
 
@@ -317,7 +317,7 @@ class Ang16
     }
 
     // 9.6f func: 0x401C40
-    Ang16(Fix16& value, u8 zero)
+    Ang16(const Fix16& value, u8 zero)
     {
         rValue = value.ToInt();
         Normalize();
@@ -349,13 +349,13 @@ class Ang16
         return Fix16(rValue) / scale.rValue;
     }
 
-    EXPORT static Fix16 __stdcall NormalizeAngleDeltaScaled_405B60(Ang16& from, Ang16& to, Ang16& divisor);
+    EXPORT static Fix16 __stdcall NormalizeAngleDeltaScaled_405B60(const Ang16& from, const Ang16& to, const Ang16& divisor);
     EXPORT u8 GetOctant_4056A0() const;
     EXPORT u8 ToAng4_405680() const;
 
     // TODO: move with CarDoorAlignmentSolver_545AF0
     // https://decomp.me/scratch/6VBR0  (matched)
-    static inline void __stdcall RotateVector_41FC90(Fix16& xpos, Fix16& ypos, Ang16& rotation)
+    static inline void __stdcall RotateVector_41FC90(const Fix16& xpos, const Fix16& ypos, const Ang16& rotation)
     {
         Fix16 old_xpos = xpos;
         xpos = xpos * Ang16::cosine_40F520(rotation) + ypos * Ang16::sine_40F500(rotation);
@@ -367,7 +367,7 @@ class Ang16
 
 #pragma warning(push)
 #pragma warning(disable : 4101)
-inline void __stdcall Ang16::PolarToCartesian_41FC20(Ang16& angle, Fix16& radius, Fix16& ret1, Fix16& ret2)
+inline void __stdcall Ang16::PolarToCartesian_41FC20(const Ang16& angle, const Fix16& radius, const Fix16& ret1, const Fix16& ret2)
 {
     // Never read: its optimizer entry is needed by CarAI::UpdateStateMachine_44E560 (docs/match_attempts.md)
     s32 unused;
@@ -393,7 +393,7 @@ class Ang8
     u8 rValue;
 };
 
-inline void __stdcall RotateAndTranslatePoint_42A720(Fix16& inX,
+inline void __stdcall RotateAndTranslatePoint_42A720(const Fix16& inX,
                                                          Fix16& inY,
                                                          Ang16& rotation,
                                                          Fix16& transX,

@@ -464,7 +464,7 @@ class Map_0x370
     EXPORT bool CanPlaceOilOrMine_4E5480(Fix16 x, Fix16 y, Fix16 z, Fix16 z_high, Fix16* found_z);
     EXPORT bool IsProbePathClear_4E5640(Fix16 width, Fix16 height, Fix16 depth, Fix16 from_x, Fix16 from_y, Fix16 from_z, Fix16 to_x, Fix16 to_y, Fix16 to_z);
     EXPORT Fix16 FindGroundZForCoord_4E5B60(Fix16 x_pos, Fix16 y_pos);
-    EXPORT u8 UpdateZFromSlopeAtCoord_4E5BF0(Fix16 x_pos, Fix16 y_pos, Fix16& z_pos);
+    EXPORT u8 UpdateZFromSlopeAtCoord_4E5BF0(Fix16 x_pos, Fix16 y_pos, const Fix16& z_pos);
     EXPORT bool HasGreenArrowForPathDirection_4E5E90(gmp_block_info* pBlock, s32 direction, bool bDefault);
     EXPORT s32 GetArrowDirectionFromBlock_4E5FC0(gmp_block_info* pBlock, bool bDontFlip);
     EXPORT s16 ClassifyArrowOnSlope_4E6190(Fix16 x, Fix16 y, Fix16 z, s32 arrow_dir, bool bReverse);
@@ -480,7 +480,7 @@ class Map_0x370
 
     // The block under (x, y, z), or the one at z when the one under has slope index 63 (0xFC: its slope is in the block above, GMP format).
     // A ternary, not an if (also in GetRoadBlockAtOrNull_4E7190): its else block counts toward the 100+ blocks of AdvanceAlongRailway_4E6660
-    inline gmp_block_info* GetRoadBlockAt_4E6660(Fix16& x, Fix16& y, Fix16& z)
+    inline gmp_block_info* GetRoadBlockAt_4E6660(const Fix16& x, const Fix16& y, const Fix16& z)
     {
         gmp_block_info* pBlock = GetBlock_4DFE10(x.ToInt(), y.ToInt(), (z - kFpOne_6F6110).ToInt());
         return IS_SLOPE_IN_BLOCK_ABOVE(pBlock->field_B_slope_type) ? GetBlock_4DFE10(x.ToInt(), y.ToInt(), z.ToInt()) : pBlock;
@@ -488,7 +488,7 @@ class Map_0x370
 
     // As GetRoadBlockAt_4E6660, writing straight into pBlock (the original keeps pBlock in a register
     // through both lookups, which a returned temporary doesn't give)
-    inline void SetRoadBlockAt_4E6660(gmp_block_info*& pBlock, Fix16& x, Fix16& y, Fix16& z)
+    inline void SetRoadBlockAt_4E6660(gmp_block_info*& pBlock, const Fix16& x, const Fix16& y, const Fix16& z)
     {
         pBlock = GetBlock_4DFE10(x.ToInt(), y.ToInt(), (z - kFpOne_6F6110).ToInt());
         if (IS_SLOPE_IN_BLOCK_ABOVE(pBlock->field_B_slope_type))
@@ -498,7 +498,7 @@ class Map_0x370
     }
 
     // As SetRoadBlockAt_4E6660, but copes with no block under (x, y, z)
-    inline void SetRoadBlockAtOrNull_4E7190(gmp_block_info*& pBlock, Fix16& x, Fix16& y, Fix16& z)
+    inline void SetRoadBlockAtOrNull_4E7190(gmp_block_info*& pBlock, const Fix16& x, const Fix16& y, const Fix16& z)
     {
         pBlock = GetBlock_4DFE10(x.ToInt(), y.ToInt(), (z - kFpOne_6F6110).ToInt());
         if (pBlock && IS_SLOPE_IN_BLOCK_ABOVE(pBlock->field_B_slope_type))
@@ -508,14 +508,14 @@ class Map_0x370
     }
 
     // As GetRoadBlockAt_4E6660, but copes with no block under (x, y, z)
-    inline gmp_block_info* GetRoadBlockAtOrNull_4E7190(Fix16& x, Fix16& y, Fix16& z)
+    inline gmp_block_info* GetRoadBlockAtOrNull_4E7190(const Fix16& x, const Fix16& y, const Fix16& z)
     {
         gmp_block_info* pBlock = GetBlock_4DFE10(x.ToInt(), y.ToInt(), (z - kFpOne_6F6110).ToInt());
         return (pBlock && IS_SLOPE_IN_BLOCK_ABOVE(pBlock->field_B_slope_type)) ? GetBlock_4DFE10(x.ToInt(), y.ToInt(), z.ToInt()) : pBlock;
     }
 
     // Move up to one block along direction, using up dist
-    inline void StepOneBlock_4E6660(Fix16* pX, Fix16* pY, Fix16& dist, s32 direction)
+    inline void StepOneBlock_4E6660(Fix16* pX, Fix16* pY, const Fix16& dist, s32 direction)
     {
         if (dist >= kFpOne_6F6110)
         {
@@ -586,7 +586,7 @@ class Map_0x370
     }
 
     // 9.6f inline 0x4634E0
-    inline Fix16 get_grad_scale_from_size_4634E0(Fix16& scale, u8 gradient_size)
+    inline Fix16 get_grad_scale_from_size_4634E0(const Fix16& scale, u8 gradient_size)
     {
         switch (gradient_size)
         {

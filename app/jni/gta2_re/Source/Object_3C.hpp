@@ -107,7 +107,7 @@ class Object_3C
         return p;
     }
 
-    EXPORT void GetMovementSpeedAndAngle_521FD0(Fix16& Speed, Ang16& Angle);
+    EXPORT void GetMovementSpeedAndAngle_521FD0(const Fix16& Speed, const Ang16& Angle);
 
     SpriteList field_0_attached_sprites;
     Ang16 field_4_angle;

@@ -53,10 +53,10 @@ class MapRenderer
     EXPORT void ambient_light_tick_4E9EA0();
     EXPORT void draw_4EA190(u16& rotation_and_flip);
     EXPORT void DrawLeftSide_4EA390(u16& left_word);
-    EXPORT void ProjectVertTop_4EAE00(Fix16& xpos, Fix16& ypos, Vert* pVert);
-    EXPORT void ProjectVertBottom_4EAEA0(Fix16& xCoord, Fix16& yCoord, Vert* pVert);
+    EXPORT void ProjectVertTop_4EAE00(const Fix16& xpos, const Fix16& ypos, Vert* pVert);
+    EXPORT void ProjectVertBottom_4EAEA0(const Fix16& xCoord, const Fix16& yCoord, Vert* pVert);
     EXPORT void DrawRightSide_4EAF40(u16& right_word);
-    EXPORT void ProjectVert_4EB940(Fix16& xpos, Fix16& ypos, Fix16& zpos, Vert* pVert);
+    EXPORT void ProjectVert_4EB940(const Fix16& xpos, const Fix16& ypos, const Fix16& zpos, Vert* pVert);
     EXPORT void DrawTopSide_4EBA60(u16& top_word);
     EXPORT void DrawDiagonalUpLeftFace_4EC450(u16& left_word);
     EXPORT void DrawDiagonalUpRightFace_4EC7A0(u16& right_word);
@@ -95,11 +95,11 @@ class MapRenderer
     EXPORT void DrawGradientSlopeSouthwards_4F1660();
     EXPORT void DrawGradientSlopeWestwards_4F22F0();
     EXPORT void DrawGradientSlopeEastwards_4F33B0();
-    EXPORT void draw_left_4F3C00(u16& side_word, Fix16& x_off, Fix16& y_off_a, Fix16& y_off_b);
-    EXPORT void draw_right_4F4250(u16& side_word, Fix16& x_off, Fix16& y_off_a, Fix16& y_off_b);
-    EXPORT void draw_top_4F4600(u16& side_word, Fix16& x_off_a, Fix16& x_off_b, Fix16& y_off);
-    EXPORT void draw_bottom_4F49B0(u16& side_word, Fix16& x_off_a, Fix16& x_off_b, Fix16& y_off);
-    EXPORT void draw_lid_4F4D60(Fix16& x_min, Fix16& x_max, Fix16& y_min, Fix16& y_max);
+    EXPORT void draw_left_4F3C00(u16& side_word, const Fix16& x_off, const Fix16& y_off_a, const Fix16& y_off_b);
+    EXPORT void draw_right_4F4250(u16& side_word, const Fix16& x_off, const Fix16& y_off_a, const Fix16& y_off_b);
+    EXPORT void draw_top_4F4600(u16& side_word, const Fix16& x_off_a, const Fix16& x_off_b, const Fix16& y_off);
+    EXPORT void draw_bottom_4F49B0(u16& side_word, const Fix16& x_off_a, const Fix16& x_off_b, const Fix16& y_off);
+    EXPORT void draw_lid_4F4D60(const Fix16& x_min, const Fix16& x_max, const Fix16& y_min, const Fix16& y_max);
     EXPORT void DrawPartialBlocks_4F6580();
     EXPORT void DrawGradientSlope_4F6630();
     EXPORT void RenderFlatBlock_4F66C0();
@@ -187,7 +187,7 @@ EXPORT void __stdcall set_vert_xyz_relative_to_cam_4EAD90(Fix16 xCoord, Fix16 yC
 
 EXPORT void __stdcall draw_4F3FB0(s32 uv_flags);
 
-EXPORT void __stdcall Set_UV_4F4190(Fix16& edge01_frac, Fix16& edge03_frac, const u32& vert_idx);
+EXPORT void __stdcall Set_UV_4F4190(const Fix16& edge01_frac, const Fix16& edge03_frac, const u32& vert_idx);
 
 EXTERN_GLOBAL(MapRenderer*, gpMapRenderer_6F66E4);
 

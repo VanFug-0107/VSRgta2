@@ -24,7 +24,7 @@ EXTERN_GLOBAL(Ang16, kAng16_6FD940);
 EXTERN_GLOBAL(Ang16, kAng344_6FD8F8);
 
 EXPORT void __stdcall UnpackSignedNibbles_529050(u8 packed, s8* pX, s8* pY);
-EXPORT Ang16 __stdcall ComputeShortestAngleDelta_4056C0(Ang16& angle1, Ang16& angle2);
+EXPORT Ang16 __stdcall ComputeShortestAngleDelta_4056C0(const Ang16& angle1, const Ang16& angle2);
 
 // SpriteList with a (trivial) destructor: the original Char ctor has an EH frame for this member,
 // while other owners of a SpriteList (Car, Object_5C, WeaponManager) have none.
@@ -209,7 +209,7 @@ class Char
     }
 
     // strange, the same 9.6f func but Ped::ChaseTargetStateMachine_46B170 only matches if it pass by ref
-    inline void RegulateVelocityByRef_433970(Fix16& threshold)
+    inline void RegulateVelocityByRef_433970(const Fix16& threshold)
     {
         if (field_38_velocity < threshold)
         {
@@ -227,7 +227,7 @@ class Char
     }
 
     // strange, the same 9.6f func but Ped::ChaseTargetStateMachine_46B170 only matches if it pass by ref
-    inline void SetVelocityByRef_433920(Fix16& max_speed)
+    inline void SetVelocityByRef_433920(const Fix16& max_speed)
     {
         field_38_velocity = max_speed;
     }
