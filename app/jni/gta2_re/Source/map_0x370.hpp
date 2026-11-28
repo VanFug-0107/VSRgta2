@@ -515,7 +515,7 @@ class Map_0x370
     }
 
     // Move up to one block along direction, using up dist
-    inline void StepOneBlock_4E6660(Fix16* pX, Fix16* pY, const Fix16& dist, s32 direction)
+    inline void StepOneBlock_4E6660(Fix16* pX, Fix16* pY, Fix16& dist, s32 direction)
     {
         if (dist >= kFpOne_6F6110)
         {
@@ -586,7 +586,7 @@ class Map_0x370
     }
 
     // 9.6f inline 0x4634E0
-    inline Fix16 get_grad_scale_from_size_4634E0(const Fix16& scale, u8 gradient_size)
+    inline Fix16 get_grad_scale_from_size_4634E0(Fix16& scale, u8 gradient_size)
     {
         switch (gradient_size)
         {
