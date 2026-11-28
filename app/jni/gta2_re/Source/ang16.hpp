@@ -242,10 +242,10 @@ class Ang16
     }
 
     // 9.6f 0x41FC20: the table value is the left operand (this) of the multiply
-    inline static void __stdcall PolarToCartesian_41FC20(const Ang16& angle, const Fix16& radius, const Fix16& ret1, const Fix16& ret2);
+    inline static void __stdcall PolarToCartesian_41FC20(const Ang16& angle, const Fix16& radius, Fix16& ret1, Fix16& ret2);
 
     // Non-inlined version of above function
-    EXPORT static void __stdcall PolarToCartesian_451730(const Ang16& angle, const Fix16& radius, const Fix16& ret1, const Fix16& ret2);
+    EXPORT static void __stdcall PolarToCartesian_451730(const Ang16& angle, const Fix16& radius, Fix16& ret1, Fix16& ret2);
 
     EXPORT static s32 __stdcall GetAngleFace_4F78F0(const Ang16& angle);
 
@@ -355,7 +355,7 @@ class Ang16
 
     // TODO: move with CarDoorAlignmentSolver_545AF0
     // https://decomp.me/scratch/6VBR0  (matched)
-    static inline void __stdcall RotateVector_41FC90(const Fix16& xpos, const Fix16& ypos, const Ang16& rotation)
+    static inline void __stdcall RotateVector_41FC90(Fix16& xpos, Fix16& ypos, const Ang16& rotation)
     {
         Fix16 old_xpos = xpos;
         xpos = xpos * Ang16::cosine_40F520(rotation) + ypos * Ang16::sine_40F500(rotation);
@@ -367,7 +367,7 @@ class Ang16
 
 #pragma warning(push)
 #pragma warning(disable : 4101)
-inline void __stdcall Ang16::PolarToCartesian_41FC20(const Ang16& angle, const Fix16& radius, const Fix16& ret1, const Fix16& ret2)
+inline void __stdcall Ang16::PolarToCartesian_41FC20(const Ang16& angle, const Fix16& radius, Fix16& ret1, Fix16& ret2)
 {
     // Never read: its optimizer entry is needed by CarAI::UpdateStateMachine_44E560 (docs/match_attempts.md)
     s32 unused;
