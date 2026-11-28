@@ -317,7 +317,7 @@ class Ang16
     }
 
     // 9.6f func: 0x401C40
-    Ang16(const Fix16& value, u8 zero)
+    Ang16(Fix16& value, u8 zero)
     {
         rValue = value.ToInt();
         Normalize();

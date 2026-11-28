@@ -41,7 +41,6 @@ inline DWORD GetTickCount() { return 0; }
 inline void Sleep(DWORD ms) { usleep(ms * 1000); }
 inline int MessageBoxA(HWND hWnd, LPCSTR lpText, LPCSTR lpCaption, unsigned int uType) { return 0; }
 
-typedef int64_t __int64;
 typedef uint32_t UINT;
 typedef int32_t INT;
 typedef float FLOAT;
