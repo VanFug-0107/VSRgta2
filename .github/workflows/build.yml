@@ -1,5 +1,9 @@
 name: Build VSRgta2 APK
-on: [push]
+on:
+ push:
+  branches: [ main ]
+permissions:
+ contents: write
 jobs:
  build:
   runs-on: ubuntu-latest
@@ -10,7 +14,9 @@ jobs:
       distribution: temurin
       java-version: 17
    - run: chmod +x gradlew && ./gradlew assembleDebug
-   - uses: actions/upload-artifact@v4
+   - run: mv app/build/outputs/apk/debug/*.apk VSRgta2-VanFug-debug.apk
+   - uses: softprops/action-gh-release@v2
      with:
-      name: VSRgta2-debug
-      path: app/build/outputs/apk/debug/*.apk
+      tag_name: v0.1-alpha
+      name: VSRgta2 v0.1 Alpha (by VanFug)
+      files: VSRgta2-VanFug-debug.apk
